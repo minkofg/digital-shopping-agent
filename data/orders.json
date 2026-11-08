@@ -1,0 +1,6 @@
+[
+  {"id": "O01", "user_id": "U01", "product_id": "P01", "category": "phone", "amount": 2999, "status": "delivered", "delivered_on": "2026-11-15", "activated": false, "intact": true, "accessories_complete": true, "resalable": true},
+  {"id": "O02", "user_id": "U01", "product_id": "P02", "category": "phone", "amount": 1399, "status": "delivered", "delivered_on": "2026-11-15", "activated": true, "intact": true, "accessories_complete": true, "resalable": true},
+  {"id": "O03", "user_id": "U02", "product_id": "P01", "category": "phone", "amount": 2999, "status": "delivered", "delivered_on": "2026-11-15", "activated": false, "intact": true, "accessories_complete": true, "resalable": true},
+  {"id": "O04", "user_id": "U02", "product_id": "P16", "category": "headphones", "amount": 1199, "status": "delivered", "delivered_on": "2026-11-16", "activated": false, "intact": true, "accessories_complete": true, "resalable": true}
+]

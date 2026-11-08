@@ -1,0 +1,4 @@
+[
+  {"id": "U01", "name": "顾客甲", "preferences": {"phone": {"max_price": 3000}}},
+  {"id": "U02", "name": "顾客乙", "preferences": {"phone": {"max_price": 1500}}}
+]

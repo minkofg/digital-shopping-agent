@@ -1,0 +1,92 @@
+[
+  {
+    "id": "mock-return-v1",
+    "title": "模拟商店无理由退货规则",
+    "kind": "return",
+    "return_window_days": 7,
+    "activation_restricted_categories": ["phone", "tablet"],
+    "required_conditions": ["intact", "accessories_complete", "resalable"]
+  },
+  {
+    "id": "mock-warranty-v1",
+    "title": "模拟商店手机整机保修规则",
+    "kind": "warranty",
+    "category": "phone",
+    "whole_device_years": 1
+  },
+  {
+    "id": "mock-laptop-warranty-v1",
+    "title": "笔记本电脑与平板售后质保说明",
+    "kind": "clause",
+    "passages": {
+      "laptop_warranty": "笔记本电脑整机质保1年，主板、处理器、内存及固态硬盘等主要部件质保2年；平板电脑整机质保1年。",
+      "warranty_scope": "人为进液、跌落磕碰及私自拆机不在免费质保范围内。"
+    }
+  },
+  {
+    "id": "mock-accessory-warranty-v1",
+    "title": "耳机与原装充电配件售后规则",
+    "kind": "clause",
+    "passages": {
+      "accessory_warranty": "无线耳机整机及充电盒质保1年；原装充电器与数据线属于随机配件，非人为性能故障支持6个月内换新。"
+    }
+  },
+  {
+    "id": "mock-exchange-v1",
+    "title": "质量问题三包换货规则",
+    "kind": "clause",
+    "passages": {
+      "exchange_policy": "自签收次日起15日内如经官方售后检测确认存在非人为硬件性能故障，顾客可选择换货或免费维修。",
+      "quality_inspection": "申请质量问题换货需先提供故障现象说明，并配合检测确认故障属于出厂硬件缺陷。"
+    }
+  },
+  {
+    "id": "mock-price-protection-v1",
+    "title": "模拟商店7天价保说明",
+    "kind": "clause",
+    "passages": {
+      "price_protection": "自下单支付之时起7天内，若同型号同配置商品在本模拟商店出现直降调价，支持申请退还差价；限时秒杀与赠品折算不计入价保。"
+    }
+  },
+  {
+    "id": "mock-refund-timeline-v1",
+    "title": "模拟退款受理与到账时效说明",
+    "kind": "clause",
+    "passages": {
+      "refund_timeline": "顾客通过独立确认入口提交模拟退款后，订单状态立即更新为退款申请中；真实支付场景下通常在1至3个工作日内原路退回，本演示环境仅更新模拟订单状态。"
+    }
+  },
+  {
+    "id": "mock-delivery-inspection-v1",
+    "title": "物流配送与签收验货规范",
+    "kind": "clause",
+    "passages": {
+      "delivery_inspection": "下单后现货商品预计48小时内发货；签收时请核对外包装封条与商品型号是否一致，发现外箱破损或错发可当场拒收并联系客服。"
+    }
+  },
+  {
+    "id": "mock-trade-in-v1",
+    "title": "数码产品以旧换新评估说明",
+    "kind": "clause",
+    "passages": {
+      "trade_in": "手机、平板与笔记本电脑品类支持参与模拟以旧换新抵扣，具体回收估价以旧机成色、屏幕显示及功能检测结果为准。"
+    }
+  },
+  {
+    "id": "mock-invoice-v1",
+    "title": "电子发票开具与换开规则",
+    "kind": "clause",
+    "passages": {
+      "invoice_policy": "订单签收后可申请开具增值税电子普通发票，支持个人或企业抬头；如需修改抬头重开，须在当月账期内提交申请。"
+    }
+  },
+  {
+    "id": "mock-service-center-v1",
+    "title": "官方寄修与数据清理安全提示",
+    "kind": "clause",
+    "passages": {
+      "service_procedure": "需要检修时可通过官方网点送修或线上预约寄修，送修前请保留购机凭证与机器序列号。",
+      "data_backup_rule": "寄修或退货前请务必自行备份个人数据并退出设备账号锁（如查找设备锁），维修检测过程可能重置系统数据。"
+    }
+  }
+]

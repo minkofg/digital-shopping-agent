@@ -1,0 +1,232 @@
+[
+  {
+    "id": "P01",
+    "name": "Reno 11",
+    "category": "phone",
+    "price": 2999,
+    "stock": 5,
+    "specs": {
+      "处理器": "天玑 8200",
+      "内存与存储": "12GB + 256GB",
+      "屏幕": "6.7 英寸 120Hz OLED",
+      "电池与快充": "4800mAh / 67W 有线快充"
+    }
+  },
+  {
+    "id": "P02",
+    "name": "Redmi Note 13",
+    "category": "phone",
+    "price": 1399,
+    "stock": 0,
+    "specs": {
+      "处理器": "天玑 6080",
+      "内存与存储": "8GB + 256GB",
+      "屏幕": "6.67 英寸 120Hz OLED",
+      "电池与快充": "5000mAh / 33W 快充"
+    }
+  },
+  {
+    "id": "P03",
+    "name": "OnePlus Ace 3 Pro",
+    "category": "phone",
+    "price": 3699,
+    "stock": 8,
+    "specs": {
+      "处理器": "骁龙 8 Gen 3",
+      "内存与存储": "16GB + 512GB",
+      "屏幕": "6.78 英寸 120Hz LTPO",
+      "电池与快充": "6100mAh / 100W 闪充"
+    }
+  },
+  {
+    "id": "P04",
+    "name": "Xiaomi 14",
+    "category": "phone",
+    "price": 4299,
+    "stock": 4,
+    "specs": {
+      "处理器": "骁龙 8 Gen 3",
+      "内存与存储": "16GB + 512GB",
+      "屏幕": "6.36 英寸 120Hz OLED",
+      "电池与快充": "4610mAh / 90W 有线 + 50W 无线"
+    }
+  },
+  {
+    "id": "P05",
+    "name": "Find X7 Ultra",
+    "category": "phone",
+    "price": 5999,
+    "stock": 2,
+    "specs": {
+      "处理器": "骁龙 8 Gen 3",
+      "内存与存储": "16GB + 512GB",
+      "屏幕": "6.82 英寸 2K 120Hz LTPO",
+      "电池与快充": "5000mAh / 100W 有线 + 50W 无线"
+    }
+  },
+  {
+    "id": "P06",
+    "name": "RedmiBook 14 2024",
+    "category": "laptop",
+    "price": 3999,
+    "stock": 6,
+    "specs": {
+      "处理器": "酷睿 i5-13500H",
+      "内存与存储": "16GB + 1TB SSD",
+      "屏幕": "14 英寸 2.8K 120Hz",
+      "电池与快充": "56Wh / 100W USB-C"
+    }
+  },
+  {
+    "id": "P07",
+    "name": "ThinkBook 14+ 锐龙版",
+    "category": "laptop",
+    "price": 5299,
+    "stock": 3,
+    "specs": {
+      "处理器": "锐龙 7 8845H",
+      "内存与存储": "32GB + 1TB SSD",
+      "屏幕": "14.5 英寸 3K 120Hz",
+      "电池与快充": "85Wh / 100W 适配器"
+    }
+  },
+  {
+    "id": "P08",
+    "name": "MateBook 14",
+    "category": "laptop",
+    "price": 6299,
+    "stock": 0,
+    "specs": {
+      "处理器": "酷睿 Ultra 5 125H",
+      "内存与存储": "16GB + 1TB SSD",
+      "屏幕": "14.2 英寸 2.8K OLED 触控",
+      "电池与快充": "70Wh / 65W 快充"
+    }
+  },
+  {
+    "id": "P09",
+    "name": "MacBook Air 13 M3",
+    "category": "laptop",
+    "price": 8999,
+    "stock": 4,
+    "specs": {
+      "处理器": "Apple M3 (8核)",
+      "内存与存储": "16GB + 256GB SSD",
+      "屏幕": "13.6 英寸 Liquid 视网膜",
+      "电池与快充": "官方标称最长 18 小时续航"
+    }
+  },
+  {
+    "id": "P10",
+    "name": "ROG 幻 14 Air",
+    "category": "laptop",
+    "price": 11999,
+    "stock": 2,
+    "specs": {
+      "处理器": "锐龙 9 8945HS + RTX 4060",
+      "内存与存储": "32GB + 1TB SSD",
+      "屏幕": "14 英寸 2.8K 120Hz OLED",
+      "电池与快充": "73Wh / 180W 电源"
+    }
+  },
+  {
+    "id": "P11",
+    "name": "Redmi Pad Pro",
+    "category": "tablet",
+    "price": 1699,
+    "stock": 9,
+    "specs": {
+      "处理器": "骁龙 7s Gen 2",
+      "内存与存储": "8GB + 256GB",
+      "屏幕": "12.1 英寸 2.5K 120Hz LCD",
+      "电池与快充": "10000mAh / 33W 快充"
+    }
+  },
+  {
+    "id": "P12",
+    "name": "OPPO Pad 2",
+    "category": "tablet",
+    "price": 2599,
+    "stock": 5,
+    "specs": {
+      "处理器": "天玑 9000",
+      "内存与存储": "8GB + 256GB",
+      "屏幕": "11.61 英寸 2.8K 144Hz",
+      "电池与快充": "9510mAh / 67W 闪充"
+    }
+  },
+  {
+    "id": "P13",
+    "name": "Xiaomi Pad 6S Pro",
+    "category": "tablet",
+    "price": 3599,
+    "stock": 0,
+    "specs": {
+      "处理器": "骁龙 8 Gen 2",
+      "内存与存储": "12GB + 256GB",
+      "屏幕": "12.4 英寸 3K 144Hz",
+      "电池与快充": "10000mAh / 120W 秒充"
+    }
+  },
+  {
+    "id": "P14",
+    "name": "iPad Air 11 M2",
+    "category": "tablet",
+    "price": 4799,
+    "stock": 6,
+    "specs": {
+      "处理器": "Apple M2",
+      "内存与存储": "8GB + 128GB",
+      "屏幕": "11 英寸 Liquid 视网膜",
+      "电池与快充": null
+    }
+  },
+  {
+    "id": "P15",
+    "name": "Redmi Buds 5 Pro",
+    "category": "headphones",
+    "price": 399,
+    "stock": 14,
+    "specs": {
+      "降噪深度": "52dB 主动降噪",
+      "连接协议": "蓝牙 5.3 / LDAC",
+      "电池与快充": "综合续航约 38 小时"
+    }
+  },
+  {
+    "id": "P16",
+    "name": "FreeBuds Pro 3",
+    "category": "headphones",
+    "price": 1199,
+    "stock": 7,
+    "specs": {
+      "降噪深度": "智慧动态降噪 3.0",
+      "连接协议": "蓝牙 5.2 / L2HC 2.0",
+      "电池与快充": "综合续航约 31 小时"
+    }
+  },
+  {
+    "id": "P17",
+    "name": "AirPods Pro 2 (USB-C)",
+    "category": "headphones",
+    "price": 1899,
+    "stock": 5,
+    "specs": {
+      "降噪深度": "Apple H2 主动降噪",
+      "连接协议": "蓝牙 5.3 / 自适应音频",
+      "电池与快充": "综合续航约 30 小时"
+    }
+  },
+  {
+    "id": "P18",
+    "name": "WH-1000XM5",
+    "category": "headphones",
+    "price": 2399,
+    "stock": 3,
+    "specs": {
+      "降噪深度": "双芯驱动 8 麦克风降噪",
+      "连接协议": "蓝牙 5.2 / LDAC / 多点连接",
+      "电池与快充": "开启降噪约 30 小时"
+    }
+  }
+]
