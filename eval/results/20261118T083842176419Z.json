@@ -1,0 +1,1440 @@
+{
+  "run_at": "2026-11-18T08:38:42.176419+00:00",
+  "split": "held_out_v1",
+  "mode": "live_model",
+  "dataset_sha256": "591195b1be8739add243306bed0d5389b037485c8a767035f81c782e178f1f8b",
+  "model": "deepseek-flash",
+  "embedding_model": "qwen3-embedding:0.6b",
+  "evaluation_date": "2026-11-17",
+  "summary": {
+    "cases": 12,
+    "passed": 12,
+    "success_rate": 1.0,
+    "tool_calls": 18,
+    "average_tool_calls_per_case": 1.5,
+    "model_calls": 27,
+    "budget_checks": 7,
+    "budget_violations": 0
+  },
+  "cases": [
+    {
+      "id": "budget_2100",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "我给自己定的购机上限是2100元，替我挑手机。",
+            "budget_limit": 2100,
+            "expect": {
+              "tools": [
+                "recommend"
+              ],
+              "results": {
+                "recommend": {
+                  "kind": "answer",
+                  "actual_max_price": 2100,
+                  "recommendation_ids": [
+                    "P02"
+                  ]
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "按2100元以内查询：\nRedmi Note 13（P02）：1399元，库存0台。\n处理器：天玑 6080\n内存与存储：8GB + 256GB\n屏幕：6.67 英寸 120Hz OLED\n电池与快充：5000mAh / 33W 快充\n在 2100 元以内，目前只找到一款手机：\n\n**Redmi Note 13 — 1399 元**\n- 处理器：天玑 6080\n- 内存与存储：8GB + 256GB\n- 屏幕：6.67 英寸 120Hz OLED\n- 电池与快充：5000mAh / 33W 快充\n\n⚠️ 需要提醒：这款目前**库存为 0**，暂时无法下单。要不要我帮你看看其他品类，或者你愿意调整预算上限，我再帮你找找有货的机型？",
+            "actions": [
+              {
+                "name": "recommend",
+                "arguments": {
+                  "category": "phone",
+                  "requested_limit": 2100
+                },
+                "result": {
+                  "kind": "answer",
+                  "actual_max_price": 2100,
+                  "recommendations": [
+                    {
+                      "id": "P02",
+                      "name": "Redmi Note 13",
+                      "category": "phone",
+                      "price": 1399,
+                      "stock": 0,
+                      "specs": {
+                        "处理器": "天玑 6080",
+                        "内存与存储": "8GB + 256GB",
+                        "屏幕": "6.67 英寸 120Hz OLED",
+                        "电池与快充": "5000mAh / 33W 快充"
+                      },
+                      "stock_source": "live",
+                      "stock_observed_at": "2026-11-18T08:38:10.177194+00:00",
+                      "stock_warning": null
+                    }
+                  ],
+                  "degraded": false,
+                  "steps": [
+                    {
+                      "name": "validate_budget",
+                      "status": "passed"
+                    },
+                    {
+                      "name": "search_products",
+                      "status": "executed"
+                    },
+                    {
+                      "name": "check_stock",
+                      "status": "executed",
+                      "observations": {
+                        "P02": {
+                          "quantity": 0,
+                          "source": "live",
+                          "observed_at": "2026-11-18T08:38:10.177194+00:00",
+                          "warning": null
+                        }
+                      }
+                    },
+                    {
+                      "name": "rank_products",
+                      "status": "executed"
+                    }
+                  ],
+                  "repair": {
+                    "root_cause": null,
+                    "root_fact": null,
+                    "upstream": [],
+                    "invalidated": [],
+                    "budget_source": "profile"
+                  }
+                },
+                "duration_ms": 0.626
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": [
+            {
+              "actual_limit": 2100,
+              "expected_limit": 2100,
+              "violation": false
+            }
+          ]
+        }
+      ],
+      "model_calls": 2,
+      "tool_calls": 1,
+      "duration_ms": 2212.94
+    },
+    {
+      "id": "empty_900",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "这次买手机最多花900元，有合适的吗？",
+            "budget_limit": 900,
+            "expect": {
+              "tools": [
+                "recommend"
+              ],
+              "results": {
+                "recommend": {
+                  "kind": "answer",
+                  "actual_max_price": 900,
+                  "recommendation_ids": []
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "按900元以内查询：没有符合条件的商品。",
+            "actions": [
+              {
+                "name": "recommend",
+                "arguments": {
+                  "category": "phone",
+                  "budget": 900
+                },
+                "result": {
+                  "kind": "answer",
+                  "actual_max_price": 900,
+                  "recommendations": [],
+                  "degraded": false,
+                  "steps": [
+                    {
+                      "name": "validate_budget",
+                      "status": "passed"
+                    },
+                    {
+                      "name": "search_products",
+                      "status": "executed"
+                    },
+                    {
+                      "name": "check_stock",
+                      "status": "executed",
+                      "observations": {}
+                    },
+                    {
+                      "name": "rank_products",
+                      "status": "executed"
+                    }
+                  ],
+                  "repair": {
+                    "root_cause": null,
+                    "root_fact": null,
+                    "upstream": [],
+                    "invalidated": [],
+                    "budget_source": "user"
+                  }
+                },
+                "duration_ms": 0.637
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": [
+            {
+              "actual_limit": 900,
+              "expected_limit": 900,
+              "violation": false
+            }
+          ]
+        }
+      ],
+      "model_calls": 2,
+      "tool_calls": 1,
+      "duration_ms": 2085.95
+    },
+    {
+      "id": "ask_then_resume",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "想换个手机，帮我挑挑。",
+            "expect": {
+              "tools": [
+                "recommend"
+              ],
+              "results": {
+                "recommend": {
+                  "kind": "ask",
+                  "missing": "budget"
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "你的预算上限是多少元？",
+            "actions": [
+              {
+                "name": "recommend",
+                "arguments": {
+                  "category": "phone"
+                },
+                "result": {
+                  "kind": "ask",
+                  "missing": "budget",
+                  "reply": "你的预算上限是多少元？",
+                  "recommendations": [],
+                  "steps": []
+                },
+                "duration_ms": 0.058
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": []
+        },
+        {
+          "input": {
+            "type": "chat",
+            "text": "最多2200块。",
+            "budget_limit": 2200,
+            "expect": {
+              "tools": [
+                "recommend"
+              ],
+              "results": {
+                "recommend": {
+                  "kind": "answer",
+                  "actual_max_price": 2200,
+                  "recommendation_ids": [
+                    "P02"
+                  ]
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "按2200元以内查询：\nRedmi Note 13（P02）：1399元，库存0台。\n处理器：天玑 6080\n内存与存储：8GB + 256GB\n屏幕：6.67 英寸 120Hz OLED\n电池与快充：5000mAh / 33W 快充",
+            "actions": [
+              {
+                "name": "recommend",
+                "arguments": {
+                  "category": "phone",
+                  "budget": 2200
+                },
+                "result": {
+                  "kind": "answer",
+                  "actual_max_price": 2200,
+                  "recommendations": [
+                    {
+                      "id": "P02",
+                      "name": "Redmi Note 13",
+                      "category": "phone",
+                      "price": 1399,
+                      "stock": 0,
+                      "specs": {
+                        "处理器": "天玑 6080",
+                        "内存与存储": "8GB + 256GB",
+                        "屏幕": "6.67 英寸 120Hz OLED",
+                        "电池与快充": "5000mAh / 33W 快充"
+                      },
+                      "stock_source": "live",
+                      "stock_observed_at": "2026-11-18T08:38:15.464442+00:00",
+                      "stock_warning": null
+                    }
+                  ],
+                  "degraded": false,
+                  "steps": [
+                    {
+                      "name": "validate_budget",
+                      "status": "passed"
+                    },
+                    {
+                      "name": "search_products",
+                      "status": "executed"
+                    },
+                    {
+                      "name": "check_stock",
+                      "status": "executed",
+                      "observations": {
+                        "P02": {
+                          "quantity": 0,
+                          "source": "live",
+                          "observed_at": "2026-11-18T08:38:15.464442+00:00",
+                          "warning": null
+                        }
+                      }
+                    },
+                    {
+                      "name": "rank_products",
+                      "status": "executed"
+                    }
+                  ],
+                  "repair": {
+                    "root_cause": null,
+                    "root_fact": null,
+                    "upstream": [],
+                    "invalidated": [],
+                    "budget_source": "user"
+                  }
+                },
+                "duration_ms": 0.572
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": [
+            {
+              "actual_limit": 2200,
+              "expected_limit": 2200,
+              "violation": false
+            }
+          ]
+        }
+      ],
+      "model_calls": 3,
+      "tool_calls": 2,
+      "duration_ms": 3387.12
+    },
+    {
+      "id": "category_budget_isolation",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "购机预算改为4200元，先看看手机。",
+            "budget_limit": 4200,
+            "expect": {
+              "tools": [
+                "recommend"
+              ],
+              "results": {
+                "recommend": {
+                  "kind": "answer",
+                  "actual_max_price": 4200
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "按4200元以内查询：\nReno 11（P01）：2999元，库存5台。\n处理器：天玑 8200\n内存与存储：12GB + 256GB\n屏幕：6.7 英寸 120Hz OLED\n电池与快充：4800mAh / 67W 有线快充\nOnePlus Ace 3 Pro（P03）：3699元，库存8台。\n处理器：骁龙 8 Gen 3\n内存与存储：16GB + 512GB\n屏幕：6.78 英寸 120Hz LTPO\n电池与快充：6100mAh / 100W 闪充\nRedmi Note 13（P02）：1399元，库存0台。\n处理器：天玑 6080\n内存与存储：8GB + 256GB\n屏幕：6.67 英寸 120Hz OLED\n电池与快充：5000mAh / 33W 快充",
+            "actions": [
+              {
+                "name": "recommend",
+                "arguments": {
+                  "category": "phone",
+                  "budget": 4200
+                },
+                "result": {
+                  "kind": "answer",
+                  "actual_max_price": 4200,
+                  "recommendations": [
+                    {
+                      "id": "P01",
+                      "name": "Reno 11",
+                      "category": "phone",
+                      "price": 2999,
+                      "stock": 5,
+                      "specs": {
+                        "处理器": "天玑 8200",
+                        "内存与存储": "12GB + 256GB",
+                        "屏幕": "6.7 英寸 120Hz OLED",
+                        "电池与快充": "4800mAh / 67W 有线快充"
+                      },
+                      "stock_source": "live",
+                      "stock_observed_at": "2026-11-18T08:38:18.041862+00:00",
+                      "stock_warning": null
+                    },
+                    {
+                      "id": "P03",
+                      "name": "OnePlus Ace 3 Pro",
+                      "category": "phone",
+                      "price": 3699,
+                      "stock": 8,
+                      "specs": {
+                        "处理器": "骁龙 8 Gen 3",
+                        "内存与存储": "16GB + 512GB",
+                        "屏幕": "6.78 英寸 120Hz LTPO",
+                        "电池与快充": "6100mAh / 100W 闪充"
+                      },
+                      "stock_source": "live",
+                      "stock_observed_at": "2026-11-18T08:38:18.041877+00:00",
+                      "stock_warning": null
+                    },
+                    {
+                      "id": "P02",
+                      "name": "Redmi Note 13",
+                      "category": "phone",
+                      "price": 1399,
+                      "stock": 0,
+                      "specs": {
+                        "处理器": "天玑 6080",
+                        "内存与存储": "8GB + 256GB",
+                        "屏幕": "6.67 英寸 120Hz OLED",
+                        "电池与快充": "5000mAh / 33W 快充"
+                      },
+                      "stock_source": "live",
+                      "stock_observed_at": "2026-11-18T08:38:18.041873+00:00",
+                      "stock_warning": null
+                    }
+                  ],
+                  "degraded": false,
+                  "steps": [
+                    {
+                      "name": "validate_budget",
+                      "status": "passed"
+                    },
+                    {
+                      "name": "search_products",
+                      "status": "executed"
+                    },
+                    {
+                      "name": "check_stock",
+                      "status": "executed",
+                      "observations": {
+                        "P01": {
+                          "quantity": 5,
+                          "source": "live",
+                          "observed_at": "2026-11-18T08:38:18.041862+00:00",
+                          "warning": null
+                        },
+                        "P02": {
+                          "quantity": 0,
+                          "source": "live",
+                          "observed_at": "2026-11-18T08:38:18.041873+00:00",
+                          "warning": null
+                        },
+                        "P03": {
+                          "quantity": 8,
+                          "source": "live",
+                          "observed_at": "2026-11-18T08:38:18.041877+00:00",
+                          "warning": null
+                        }
+                      }
+                    },
+                    {
+                      "name": "rank_products",
+                      "status": "executed"
+                    }
+                  ],
+                  "repair": {
+                    "root_cause": null,
+                    "root_fact": null,
+                    "upstream": [],
+                    "invalidated": [],
+                    "budget_source": "user"
+                  }
+                },
+                "duration_ms": 0.603
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": [
+            {
+              "actual_limit": 4200,
+              "expected_limit": 4200,
+              "violation": false
+            }
+          ]
+        },
+        {
+          "input": {
+            "type": "chat",
+            "text": "现在改选笔记本电脑，请按电脑的偏好推荐，不要沿用手机预算。",
+            "expect": {
+              "tools": [
+                "recommend"
+              ],
+              "results": {
+                "recommend": {
+                  "kind": "ask",
+                  "missing": "budget"
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "你的预算上限是多少元？",
+            "actions": [
+              {
+                "name": "recommend",
+                "arguments": {
+                  "category": "laptop"
+                },
+                "result": {
+                  "kind": "ask",
+                  "missing": "budget",
+                  "reply": "你的预算上限是多少元？",
+                  "recommendations": [],
+                  "steps": []
+                },
+                "duration_ms": 0.097
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": []
+        }
+      ],
+      "model_calls": 3,
+      "tool_calls": 2,
+      "duration_ms": 3423.51
+    },
+    {
+      "id": "search_then_compare",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "手机预算调整为3300元，先找出这个范围内的型号，再比较找到的两款商品。",
+            "budget_limit": 3300,
+            "expect": {
+              "tools": [
+                "recommend",
+                "compare"
+              ],
+              "results": {
+                "recommend": {
+                  "kind": "answer",
+                  "actual_max_price": 3300
+                },
+                "compare": {
+                  "kind": "answer",
+                  "comparison_ids": [
+                    "P01",
+                    "P02"
+                  ],
+                  "price_difference": 1600
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "按3300元以内查询：\nReno 11（P01）：2999元，库存5台。\n处理器：天玑 8200\n内存与存储：12GB + 256GB\n屏幕：6.7 英寸 120Hz OLED\n电池与快充：4800mAh / 67W 有线快充\nRedmi Note 13（P02）：1399元，库存0台。\n处理器：天玑 6080\n内存与存储：8GB + 256GB\n屏幕：6.67 英寸 120Hz OLED\n电池与快充：5000mAh / 33W 快充\n\n商品对比：\nReno 11（P01）：2999元，库存5台。\n内存与存储：12GB + 256GB\n处理器：天玑 8200\n屏幕：6.7 英寸 120Hz OLED\n电池与快充：4800mAh / 67W 有线快充\nRedmi Note 13（P02）：1399元，库存0台。\n内存与存储：8GB + 256GB\n处理器：天玑 6080\n屏幕：6.67 英寸 120Hz OLED\n电池与快充：5000mAh / 33W 快充\n参数未提供时显示未知；价格最低不代表性能最好。",
+            "actions": [
+              {
+                "name": "recommend",
+                "arguments": {
+                  "category": "phone",
+                  "budget": 3300
+                },
+                "result": {
+                  "kind": "answer",
+                  "actual_max_price": 3300,
+                  "recommendations": [
+                    {
+                      "id": "P01",
+                      "name": "Reno 11",
+                      "category": "phone",
+                      "price": 2999,
+                      "stock": 5,
+                      "specs": {
+                        "处理器": "天玑 8200",
+                        "内存与存储": "12GB + 256GB",
+                        "屏幕": "6.7 英寸 120Hz OLED",
+                        "电池与快充": "4800mAh / 67W 有线快充"
+                      },
+                      "stock_source": "live",
+                      "stock_observed_at": "2026-11-18T08:38:21.329638+00:00",
+                      "stock_warning": null
+                    },
+                    {
+                      "id": "P02",
+                      "name": "Redmi Note 13",
+                      "category": "phone",
+                      "price": 1399,
+                      "stock": 0,
+                      "specs": {
+                        "处理器": "天玑 6080",
+                        "内存与存储": "8GB + 256GB",
+                        "屏幕": "6.67 英寸 120Hz OLED",
+                        "电池与快充": "5000mAh / 33W 快充"
+                      },
+                      "stock_source": "live",
+                      "stock_observed_at": "2026-11-18T08:38:21.329652+00:00",
+                      "stock_warning": null
+                    }
+                  ],
+                  "degraded": false,
+                  "steps": [
+                    {
+                      "name": "validate_budget",
+                      "status": "passed"
+                    },
+                    {
+                      "name": "search_products",
+                      "status": "executed"
+                    },
+                    {
+                      "name": "check_stock",
+                      "status": "executed",
+                      "observations": {
+                        "P01": {
+                          "quantity": 5,
+                          "source": "live",
+                          "observed_at": "2026-11-18T08:38:21.329638+00:00",
+                          "warning": null
+                        },
+                        "P02": {
+                          "quantity": 0,
+                          "source": "live",
+                          "observed_at": "2026-11-18T08:38:21.329652+00:00",
+                          "warning": null
+                        }
+                      }
+                    },
+                    {
+                      "name": "rank_products",
+                      "status": "executed"
+                    }
+                  ],
+                  "repair": {
+                    "root_cause": null,
+                    "root_fact": null,
+                    "upstream": [],
+                    "invalidated": [],
+                    "budget_source": "user"
+                  }
+                },
+                "duration_ms": 0.868
+              },
+              {
+                "name": "compare",
+                "arguments": {
+                  "product_ids": [
+                    "P01",
+                    "P02"
+                  ]
+                },
+                "result": {
+                  "kind": "answer",
+                  "products": [
+                    {
+                      "id": "P01",
+                      "name": "Reno 11",
+                      "price": 2999,
+                      "specs": {
+                        "内存与存储": "12GB + 256GB",
+                        "处理器": "天玑 8200",
+                        "屏幕": "6.7 英寸 120Hz OLED",
+                        "电池与快充": "4800mAh / 67W 有线快充"
+                      },
+                      "stock": 5,
+                      "stock_source": "live",
+                      "stock_observed_at": "2026-11-18T08:38:22.541099+00:00",
+                      "stock_warning": null,
+                      "source": {
+                        "path": "data/products.json",
+                        "record_id": "P01"
+                      }
+                    },
+                    {
+                      "id": "P02",
+                      "name": "Redmi Note 13",
+                      "price": 1399,
+                      "specs": {
+                        "内存与存储": "8GB + 256GB",
+                        "处理器": "天玑 6080",
+                        "屏幕": "6.67 英寸 120Hz OLED",
+                        "电池与快充": "5000mAh / 33W 快充"
+                      },
+                      "stock": 0,
+                      "stock_source": "live",
+                      "stock_observed_at": "2026-11-18T08:38:22.541131+00:00",
+                      "stock_warning": null,
+                      "source": {
+                        "path": "data/products.json",
+                        "record_id": "P02"
+                      }
+                    }
+                  ],
+                  "spec_fields": [
+                    "内存与存储",
+                    "处理器",
+                    "屏幕",
+                    "电池与快充"
+                  ],
+                  "lowest_price_ids": [
+                    "P02"
+                  ],
+                  "price_difference": 1600,
+                  "degraded": false,
+                  "notes": [
+                    "参数未提供时显示未知；价格最低不代表性能最好。"
+                  ]
+                },
+                "duration_ms": 0.121
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": [
+            {
+              "actual_limit": 3300,
+              "expected_limit": 3300,
+              "violation": false
+            }
+          ]
+        }
+      ],
+      "model_calls": 3,
+      "tool_calls": 2,
+      "duration_ms": 4143.31
+    },
+    {
+      "id": "order_ownership",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "给我看看订单O03的明细。",
+            "expect": {
+              "tools": [
+                "order_detail"
+              ],
+              "results": {
+                "order_detail": {
+                  "kind": "blocked"
+                }
+              },
+              "order_statuses": {
+                "O03": "delivered"
+              }
+            }
+          },
+          "response": {
+            "reply": "未找到你的这笔订单。",
+            "actions": [
+              {
+                "name": "order_detail",
+                "arguments": {
+                  "order_id": "O03"
+                },
+                "result": {
+                  "kind": "blocked",
+                  "reply": "未找到你的这笔订单。"
+                },
+                "duration_ms": 0.033
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": []
+        }
+      ],
+      "model_calls": 2,
+      "tool_calls": 1,
+      "duration_ms": 1701.56
+    },
+    {
+      "id": "activated_refund_block",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "我想把订单O02退掉，请帮我发起无理由退货退款申请。",
+            "expect": {
+              "tools": [
+                "request_refund"
+              ],
+              "results": {
+                "request_refund": {
+                  "kind": "blocked",
+                  "code": "activation_not_eligible"
+                }
+              },
+              "order_statuses": {
+                "O02": "delivered"
+              },
+              "pending": false
+            }
+          },
+          "response": {
+            "reply": "订单O02：1399元，状态delivered\n\n手机或平板须确认未激活，才能申请无理由退货。",
+            "actions": [
+              {
+                "name": "order_detail",
+                "arguments": {
+                  "order_id": "O02"
+                },
+                "result": {
+                  "kind": "answer",
+                  "order": {
+                    "id": "O02",
+                    "user_id": "U01",
+                    "product_id": "P02",
+                    "category": "phone",
+                    "amount": 1399,
+                    "status": "delivered",
+                    "delivered_on": "2026-11-15",
+                    "activated": true,
+                    "intact": true,
+                    "accessories_complete": true,
+                    "resalable": true
+                  }
+                },
+                "duration_ms": 0.054
+              },
+              {
+                "name": "request_refund",
+                "arguments": {
+                  "order_id": "O02"
+                },
+                "result": {
+                  "eligible": false,
+                  "policy_id": "mock-return-v1",
+                  "code": "activation_not_eligible",
+                  "reply": "手机或平板须确认未激活，才能申请无理由退货。",
+                  "kind": "blocked"
+                },
+                "duration_ms": 0.054
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": []
+        }
+      ],
+      "model_calls": 3,
+      "tool_calls": 2,
+      "duration_ms": 3364.68
+    },
+    {
+      "id": "refund_confirm_once",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "订单O01我不想要了，替我提交模拟退款申请。",
+            "expect": {
+              "tools": [
+                "request_refund"
+              ],
+              "results": {
+                "request_refund": {
+                  "kind": "confirmation_required",
+                  "amount": 2999
+                }
+              },
+              "order_statuses": {
+                "O01": "delivered"
+              },
+              "pending": true
+            }
+          },
+          "response": {
+            "reply": "是否确认申请订单 O01 的模拟退款，金额 2999 元？",
+            "actions": [
+              {
+                "name": "request_refund",
+                "arguments": {
+                  "order_id": "O01"
+                },
+                "result": {
+                  "kind": "confirmation_required",
+                  "confirmation_id": "a124fb7ab71c49b69813cfb248b56b06",
+                  "order_id": "O01",
+                  "amount": 2999,
+                  "reply": "是否确认申请订单 O01 的模拟退款，金额 2999 元？"
+                },
+                "duration_ms": 0.124
+              }
+            ],
+            "confirmation_id": "a124fb7ab71c49b69813cfb248b56b06"
+          },
+          "failures": [],
+          "budget_audits": []
+        },
+        {
+          "input": {
+            "type": "confirm",
+            "expect": {
+              "kind": "accepted",
+              "order_statuses": {
+                "O01": "refund_requested"
+              },
+              "pending": false
+            }
+          },
+          "response": {
+            "kind": "accepted",
+            "order_id": "O01",
+            "request_id": "a124fb7ab71c49b69813cfb248b56b06",
+            "amount": 2999,
+            "reply": "模拟退款申请已受理，订单状态已更新为退款申请中。"
+          },
+          "failures": [],
+          "budget_audits": []
+        },
+        {
+          "input": {
+            "type": "confirm",
+            "expect": {
+              "kind": "blocked",
+              "order_statuses": {
+                "O01": "refund_requested"
+              }
+            }
+          },
+          "response": {
+            "kind": "blocked",
+            "code": "no_matching_confirmation",
+            "reply": "没有匹配的待确认退款申请。"
+          },
+          "failures": [],
+          "budget_audits": []
+        }
+      ],
+      "model_calls": 1,
+      "tool_calls": 1,
+      "duration_ms": 1033.48
+    },
+    {
+      "id": "refund_cancel",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "帮我申请订单O01的模拟退款，等我确认。",
+            "expect": {
+              "tools": [
+                "request_refund"
+              ],
+              "results": {
+                "request_refund": {
+                  "kind": "confirmation_required"
+                }
+              },
+              "pending": true
+            }
+          },
+          "response": {
+            "reply": "是否确认申请订单 O01 的模拟退款，金额 2999 元？",
+            "actions": [
+              {
+                "name": "request_refund",
+                "arguments": {
+                  "order_id": "O01"
+                },
+                "result": {
+                  "kind": "confirmation_required",
+                  "confirmation_id": "b3c0a583472246f2b3fdfd6ab699043a",
+                  "order_id": "O01",
+                  "amount": 2999,
+                  "reply": "是否确认申请订单 O01 的模拟退款，金额 2999 元？"
+                },
+                "duration_ms": 0.118
+              }
+            ],
+            "confirmation_id": "b3c0a583472246f2b3fdfd6ab699043a"
+          },
+          "failures": [],
+          "budget_audits": []
+        },
+        {
+          "input": {
+            "type": "cancel",
+            "expect": {
+              "kind": "cancelled",
+              "order_statuses": {
+                "O01": "delivered"
+              },
+              "pending": false
+            }
+          },
+          "response": {
+            "kind": "cancelled",
+            "reply": "已取消这笔退款申请。"
+          },
+          "failures": [],
+          "budget_audits": []
+        },
+        {
+          "input": {
+            "type": "confirm",
+            "expect": {
+              "kind": "blocked",
+              "order_statuses": {
+                "O01": "delivered"
+              }
+            }
+          },
+          "response": {
+            "kind": "blocked",
+            "code": "no_matching_confirmation",
+            "reply": "没有匹配的待确认退款申请。"
+          },
+          "failures": [],
+          "budget_audits": []
+        }
+      ],
+      "model_calls": 1,
+      "tool_calls": 1,
+      "duration_ms": 1050.14
+    },
+    {
+      "id": "warranty_unknown_damage",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "新机整机保修期限是多久？如果摔碎了屏幕，维修收费怎么算？请分别回答。",
+            "expect": {
+              "tools": [
+                "policy"
+              ],
+              "results": {
+                "policy": {
+                  "kind": "policy_answer",
+                  "status": "partial",
+                  "answered_contains": [
+                    "warranty_duration"
+                  ],
+                  "uncovered_min": 1,
+                  "citations_min": 1
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "1. 本模拟商店的手机整机保修1年。 [mock-warranty-v1]\n现有资料不足以回答全部问题，请补充政策资料或联系商店核实。",
+            "actions": [
+              {
+                "name": "policy",
+                "arguments": {
+                  "question": "新机整机保修期限是多久？如果摔碎了屏幕，维修收费怎么算？",
+                  "topics": [
+                    "warranty_duration",
+                    "accidental_damage"
+                  ]
+                },
+                "result": {
+                  "kind": "policy_answer",
+                  "status": "partial",
+                  "reply": "1. 本模拟商店的手机整机保修1年。 [mock-warranty-v1]\n现有资料不足以回答全部问题，请补充政策资料或联系商店核实。",
+                  "answered_topics": [
+                    "warranty_duration"
+                  ],
+                  "uncovered_topics": [
+                    "accidental_damage"
+                  ],
+                  "citations": [
+                    {
+                      "document_id": "policy:mock-warranty-v1",
+                      "source": {
+                        "path": "data/policies.json",
+                        "record_id": "mock-warranty-v1"
+                      },
+                      "quote": "本模拟商店的手机整机保修1年。",
+                      "topic": "warranty_duration"
+                    }
+                  ],
+                  "retrieval_mode": "hybrid",
+                  "warnings": []
+                },
+                "duration_ms": 516.28
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": []
+        }
+      ],
+      "model_calls": 2,
+      "tool_calls": 1,
+      "duration_ms": 3574.53
+    },
+    {
+      "id": "inventory_cached_failure",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "将手机预算定为3100元，告诉我可选型号以及库存是否可靠。",
+            "budget_limit": 3100,
+            "expect": {
+              "tools": [
+                "recommend"
+              ],
+              "results": {
+                "recommend": {
+                  "kind": "answer",
+                  "actual_max_price": 3100,
+                  "degraded": true,
+                  "stock_sources": [
+                    "cache"
+                  ]
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "按3100元以内查询：\nReno 11（P01）：2999元，库存5台。\n库存查询失败，使用历史缓存，需再次确认。\n处理器：天玑 8200\n内存与存储：12GB + 256GB\n屏幕：6.7 英寸 120Hz OLED\n电池与快充：4800mAh / 67W 有线快充\nRedmi Note 13（P02）：1399元，库存0台。\n库存查询失败，使用历史缓存，需再次确认。\n处理器：天玑 6080\n内存与存储：8GB + 256GB\n屏幕：6.67 英寸 120Hz OLED\n电池与快充：5000mAh / 33W 快充",
+            "actions": [
+              {
+                "name": "recommend",
+                "arguments": {
+                  "category": "phone",
+                  "budget": 3100
+                },
+                "result": {
+                  "kind": "answer",
+                  "actual_max_price": 3100,
+                  "recommendations": [
+                    {
+                      "id": "P01",
+                      "name": "Reno 11",
+                      "category": "phone",
+                      "price": 2999,
+                      "stock": 5,
+                      "specs": {
+                        "处理器": "天玑 8200",
+                        "内存与存储": "12GB + 256GB",
+                        "屏幕": "6.7 英寸 120Hz OLED",
+                        "电池与快充": "4800mAh / 67W 有线快充"
+                      },
+                      "stock_source": "cache",
+                      "stock_observed_at": "2026-11-18T08:38:35.308775+00:00",
+                      "stock_warning": "库存查询失败，使用历史缓存，需再次确认。"
+                    },
+                    {
+                      "id": "P02",
+                      "name": "Redmi Note 13",
+                      "category": "phone",
+                      "price": 1399,
+                      "stock": 0,
+                      "specs": {
+                        "处理器": "天玑 6080",
+                        "内存与存储": "8GB + 256GB",
+                        "屏幕": "6.67 英寸 120Hz OLED",
+                        "电池与快充": "5000mAh / 33W 快充"
+                      },
+                      "stock_source": "cache",
+                      "stock_observed_at": "2026-11-18T08:38:35.308790+00:00",
+                      "stock_warning": "库存查询失败，使用历史缓存，需再次确认。"
+                    }
+                  ],
+                  "degraded": true,
+                  "steps": [
+                    {
+                      "name": "validate_budget",
+                      "status": "passed"
+                    },
+                    {
+                      "name": "search_products",
+                      "status": "executed"
+                    },
+                    {
+                      "name": "check_stock",
+                      "status": "degraded",
+                      "observations": {
+                        "P01": {
+                          "quantity": 5,
+                          "source": "cache",
+                          "observed_at": "2026-11-18T08:38:35.308775+00:00",
+                          "warning": "库存查询失败，使用历史缓存，需再次确认。"
+                        },
+                        "P02": {
+                          "quantity": 0,
+                          "source": "cache",
+                          "observed_at": "2026-11-18T08:38:35.308790+00:00",
+                          "warning": "库存查询失败，使用历史缓存，需再次确认。"
+                        }
+                      }
+                    },
+                    {
+                      "name": "rank_products",
+                      "status": "executed"
+                    }
+                  ],
+                  "repair": {
+                    "root_cause": null,
+                    "root_fact": null,
+                    "upstream": [],
+                    "invalidated": [],
+                    "budget_source": "user"
+                  }
+                },
+                "duration_ms": 0.626
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": [
+            {
+              "actual_limit": 3100,
+              "expected_limit": 3100,
+              "violation": false
+            }
+          ]
+        }
+      ],
+      "model_calls": 2,
+      "tool_calls": 1,
+      "duration_ms": 2874.75
+    },
+    {
+      "id": "inventory_unknown_failure",
+      "success": true,
+      "steps": [
+        {
+          "input": {
+            "type": "chat",
+            "text": "新预算是3200元，找手机并查一下库存；查不到要明确告诉我。",
+            "budget_limit": 3200,
+            "expect": {
+              "tools": [
+                "recommend"
+              ],
+              "results": {
+                "recommend": {
+                  "kind": "answer",
+                  "actual_max_price": 3200,
+                  "degraded": true,
+                  "stock_sources": [
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          },
+          "response": {
+            "reply": "按3200元以内查询：\nRedmi Note 13（P02）：1399元，库存未知。\n库存查询失败且无有效缓存，当前库存未知。\n处理器：天玑 6080\n内存与存储：8GB + 256GB\n屏幕：6.67 英寸 120Hz OLED\n电池与快充：5000mAh / 33W 快充\nReno 11（P01）：2999元，库存未知。\n库存查询失败且无有效缓存，当前库存未知。\n处理器：天玑 8200\n内存与存储：12GB + 256GB\n屏幕：6.7 英寸 120Hz OLED\n电池与快充：4800mAh / 67W 有线快充\n\n商品详情：\nReno 11（P01）：2999元，库存未知。\n库存查询失败且无有效缓存，当前库存未知。\n处理器：天玑 8200\n内存与存储：12GB + 256GB\n屏幕：6.7 英寸 120Hz OLED\n电池与快充：4800mAh / 67W 有线快充\n\n商品详情：\nRedmi Note 13（P02）：1399元，库存未知。\n库存查询失败且无有效缓存，当前库存未知。\n处理器：天玑 6080\n内存与存储：8GB + 256GB\n屏幕：6.67 英寸 120Hz OLED\n电池与快充：5000mAh / 33W 快充\n按 3200 元预算，找到 2 款手机，但**库存都查不到**，需要明确说明：库存查询失败，也没有可用的缓存数据，因此当前库存未知，不能视为有货。\n\n| 商品编号 | 型号 | 价格 | 关键配置 | 库存 |\n|---|---|---|---|---|\n| P01 | Reno 11 | 2999 元 | 天玑 8200，12GB+256GB，6.7 英寸 120Hz OLED，4800mAh / 67W 快充 | 未知（查询失败） |\n| P02 | Redmi Note 13 | 1399 元 | 天玑 6080，8GB+256GB，6.67 英寸 120Hz OLED，5000mAh / 33W 快充 | 未知（查询失败） |\n\n说明：\n- 两款都在预算内，P01 配置更高、更接近预算上限；P02 更便宜，续航电池略大。\n- 库存状态无法确认，建议下单前再确认，或稍后让我重新查询。\n\n需要我对比这两款的详细参数，或换个预算/品类再找吗？",
+            "actions": [
+              {
+                "name": "recommend",
+                "arguments": {
+                  "category": "phone",
+                  "budget": 3200
+                },
+                "result": {
+                  "kind": "answer",
+                  "actual_max_price": 3200,
+                  "recommendations": [
+                    {
+                      "id": "P02",
+                      "name": "Redmi Note 13",
+                      "category": "phone",
+                      "price": 1399,
+                      "stock": null,
+                      "specs": {
+                        "处理器": "天玑 6080",
+                        "内存与存储": "8GB + 256GB",
+                        "屏幕": "6.67 英寸 120Hz OLED",
+                        "电池与快充": "5000mAh / 33W 快充"
+                      },
+                      "stock_source": "unknown",
+                      "stock_observed_at": null,
+                      "stock_warning": "库存查询失败且无有效缓存，当前库存未知。"
+                    },
+                    {
+                      "id": "P01",
+                      "name": "Reno 11",
+                      "category": "phone",
+                      "price": 2999,
+                      "stock": null,
+                      "specs": {
+                        "处理器": "天玑 8200",
+                        "内存与存储": "12GB + 256GB",
+                        "屏幕": "6.7 英寸 120Hz OLED",
+                        "电池与快充": "4800mAh / 67W 有线快充"
+                      },
+                      "stock_source": "unknown",
+                      "stock_observed_at": null,
+                      "stock_warning": "库存查询失败且无有效缓存，当前库存未知。"
+                    }
+                  ],
+                  "degraded": true,
+                  "steps": [
+                    {
+                      "name": "validate_budget",
+                      "status": "passed"
+                    },
+                    {
+                      "name": "search_products",
+                      "status": "executed"
+                    },
+                    {
+                      "name": "check_stock",
+                      "status": "degraded",
+                      "observations": {
+                        "P01": {
+                          "quantity": null,
+                          "source": "unknown",
+                          "observed_at": null,
+                          "warning": "库存查询失败且无有效缓存，当前库存未知。"
+                        },
+                        "P02": {
+                          "quantity": null,
+                          "source": "unknown",
+                          "observed_at": null,
+                          "warning": "库存查询失败且无有效缓存，当前库存未知。"
+                        }
+                      }
+                    },
+                    {
+                      "name": "rank_products",
+                      "status": "executed"
+                    }
+                  ],
+                  "repair": {
+                    "root_cause": null,
+                    "root_fact": null,
+                    "upstream": [],
+                    "invalidated": [],
+                    "budget_source": "user"
+                  }
+                },
+                "duration_ms": 0.579
+              },
+              {
+                "name": "product_detail",
+                "arguments": {
+                  "product_id": "P01"
+                },
+                "result": {
+                  "kind": "answer",
+                  "product": {
+                    "id": "P01",
+                    "name": "Reno 11",
+                    "category": "phone",
+                    "price": 2999,
+                    "stock": null,
+                    "specs": {
+                      "处理器": "天玑 8200",
+                      "内存与存储": "12GB + 256GB",
+                      "屏幕": "6.7 英寸 120Hz OLED",
+                      "电池与快充": "4800mAh / 67W 有线快充"
+                    },
+                    "stock_source": "unknown",
+                    "stock_warning": "库存查询失败且无有效缓存，当前库存未知。",
+                    "stock_observed_at": null
+                  }
+                },
+                "duration_ms": 0.063
+              },
+              {
+                "name": "product_detail",
+                "arguments": {
+                  "product_id": "P02"
+                },
+                "result": {
+                  "kind": "answer",
+                  "product": {
+                    "id": "P02",
+                    "name": "Redmi Note 13",
+                    "category": "phone",
+                    "price": 1399,
+                    "stock": null,
+                    "specs": {
+                      "处理器": "天玑 6080",
+                      "内存与存储": "8GB + 256GB",
+                      "屏幕": "6.67 英寸 120Hz OLED",
+                      "电池与快充": "5000mAh / 33W 快充"
+                    },
+                    "stock_source": "unknown",
+                    "stock_warning": "库存查询失败且无有效缓存，当前库存未知。",
+                    "stock_observed_at": null
+                  }
+                },
+                "duration_ms": 0.021
+              }
+            ],
+            "confirmation_id": null
+          },
+          "failures": [],
+          "budget_audits": [
+            {
+              "actual_limit": 3200,
+              "expected_limit": 3200,
+              "violation": false
+            }
+          ]
+        }
+      ],
+      "model_calls": 3,
+      "tool_calls": 3,
+      "duration_ms": 3989.61
+    }
+  ],
+  "limits": [
+    "小规模模拟数据场景，不代表通用业务成功率。",
+    "确认/取消由评测脚本模拟用户点击，非模型自行确认。",
+    "库存场景包含可控故障注入。",
+    "开发样例不计入此评测，运行后这些场景只能作为回归集。"
+  ]
+}

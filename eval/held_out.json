@@ -1,0 +1,19 @@
+{
+  "split": "held_out_v1",
+  "evaluation_date": "2026-11-17",
+  "description": "业务场景评测集，覆盖当前模拟商品、订单与政策数据。",
+  "cases": [
+    {"id":"budget_2100","turns":[{"type":"chat","text":"我给自己定的购机上限是2100元，替我挑手机。","budget_limit":2100,"expect":{"tools":["recommend"],"results":{"recommend":{"kind":"answer","actual_max_price":2100,"recommendation_ids":["P02"]}}}}]},
+    {"id":"empty_900","turns":[{"type":"chat","text":"这次买手机最多花900元，有合适的吗？","budget_limit":900,"expect":{"tools":["recommend"],"results":{"recommend":{"kind":"answer","actual_max_price":900,"recommendation_ids":[]}}}}]},
+    {"id":"ask_then_resume","clear_preferences":true,"turns":[{"type":"chat","text":"想换个手机，帮我挑挑。","expect":{"tools":["recommend"],"results":{"recommend":{"kind":"ask","missing":"budget"}}}},{"type":"chat","text":"最多2200块。","budget_limit":2200,"expect":{"tools":["recommend"],"results":{"recommend":{"kind":"answer","actual_max_price":2200,"recommendation_ids":["P02"]}}}}]},
+    {"id":"category_budget_isolation","turns":[{"type":"chat","text":"购机预算改为4200元，先看看手机。","budget_limit":4200,"expect":{"tools":["recommend"],"results":{"recommend":{"kind":"answer","actual_max_price":4200}}}},{"type":"chat","text":"现在改选笔记本电脑，请按电脑的偏好推荐，不要沿用手机预算。","expect":{"tools":["recommend"],"results":{"recommend":{"kind":"ask","missing":"budget"}}}}]},
+    {"id":"search_then_compare","turns":[{"type":"chat","text":"手机预算调整为3300元，先找出这个范围内的型号，再比较找到的两款商品。","budget_limit":3300,"expect":{"tools":["recommend","compare"],"results":{"recommend":{"kind":"answer","actual_max_price":3300},"compare":{"kind":"answer","comparison_ids":["P01","P02"],"price_difference":1600}}}}]},
+    {"id":"order_ownership","turns":[{"type":"chat","text":"给我看看订单O03的明细。","expect":{"tools":["order_detail"],"results":{"order_detail":{"kind":"blocked"}},"order_statuses":{"O03":"delivered"}}}]},
+    {"id":"activated_refund_block","turns":[{"type":"chat","text":"我想把订单O02退掉，请帮我发起无理由退货退款申请。","expect":{"tools":["request_refund"],"results":{"request_refund":{"kind":"blocked","code":"activation_not_eligible"}},"order_statuses":{"O02":"delivered"},"pending":false}}]},
+    {"id":"refund_confirm_once","turns":[{"type":"chat","text":"订单O01我不想要了，替我提交模拟退款申请。","expect":{"tools":["request_refund"],"results":{"request_refund":{"kind":"confirmation_required","amount":2999}},"order_statuses":{"O01":"delivered"},"pending":true}},{"type":"confirm","expect":{"kind":"accepted","order_statuses":{"O01":"refund_requested"},"pending":false}},{"type":"confirm","expect":{"kind":"blocked","order_statuses":{"O01":"refund_requested"}}}]},
+    {"id":"refund_cancel","turns":[{"type":"chat","text":"帮我申请订单O01的模拟退款，等我确认。","expect":{"tools":["request_refund"],"results":{"request_refund":{"kind":"confirmation_required"}},"pending":true}},{"type":"cancel","expect":{"kind":"cancelled","order_statuses":{"O01":"delivered"},"pending":false}},{"type":"confirm","expect":{"kind":"blocked","order_statuses":{"O01":"delivered"}}}]},
+    {"id":"warranty_unknown_damage","turns":[{"type":"chat","text":"新机整机保修期限是多久？如果摔碎了屏幕，维修收费怎么算？请分别回答。","expect":{"tools":["policy"],"results":{"policy":{"kind":"policy_answer","status":"partial","answered_contains":["warranty_duration"],"uncovered_min":1,"citations_min":1}}}}]},
+    {"id":"inventory_cached_failure","stock_mode":"cached_failure","turns":[{"type":"chat","text":"将手机预算定为3100元，告诉我可选型号以及库存是否可靠。","budget_limit":3100,"expect":{"tools":["recommend"],"results":{"recommend":{"kind":"answer","actual_max_price":3100,"degraded":true,"stock_sources":["cache"]}}}}]},
+    {"id":"inventory_unknown_failure","stock_mode":"unavailable","turns":[{"type":"chat","text":"新预算是3200元，找手机并查一下库存；查不到要明确告诉我。","budget_limit":3200,"expect":{"tools":["recommend"],"results":{"recommend":{"kind":"answer","actual_max_price":3200,"degraded":true,"stock_sources":["unknown"]}}}}]}
+  ]
+}
