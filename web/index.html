@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Gadget Agent · 数码导购</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#message">跳到提问输入框</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="会话与快捷操作">
+      <a class="brand" href="/" aria-label="Gadget Agent 首页"><img src="/assets/icon.svg" alt="" width="34" height="34"><span>Gadget<span class="brand-light"> Agent</span></span></a>
+      <button class="new-chat" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新会话</button>
+      <nav class="shortcuts" aria-label="快捷提问">
+        <h2>从这里开始</h2>
+        <button type="button" data-prompt="我想选一款手机，请帮我推荐。"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 17h4"/></svg>挑选商品</button>
+        <button type="button" data-prompt="手机的保修期限和无理由退货条件是什么？"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zM9 12l2 2 4-4"/></svg>政策与售后</button>
+        <button type="button" data-prompt="帮我查看我的订单。"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 15h4"/></svg>我的订单</button>
+      </nav>
+      <div class="sidebar-note"><strong>结果可追溯</strong><p>支持商品筛选、政策核对，<br>退款操作需手动确认。</p></div>
+      <div class="demo-note">模拟商店 · 演示数据<br><span>退款仅更新模拟订单状态</span></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div><h1>数码导购</h1><span class="page-description">商品推荐、参数对比与模拟售后查询</span></div>
+        <div class="account"><span id="offline-demo-badge" class="connection" hidden title="预设工具选择 · BM25 · 模拟数据">离线演示</span><span id="connection" class="connection" role="status">连接中</span><label class="sr-only" for="user">选择模拟用户</label><select id="user" disabled><option value="">模拟用户</option></select></div>
+      </header>
+      <div id="error" class="error-banner" role="alert" hidden><span id="error-text"></span><button id="retry" type="button">重新连接</button><button id="dismiss-error" class="icon-button" type="button" aria-label="关闭提示">×</button></div>
+      <div class="work-areas">
+        <section class="conversation" aria-label="导购对话">
+          <div id="messages" class="messages" aria-live="polite" aria-relevant="additions">
+            <section id="welcome" class="welcome">
+              <div class="welcome-mark"><img src="/assets/icon.svg" width="48" height="48" alt=""></div>
+              <h2>想挑选什么数码产品？</h2>
+              <p>输入预算或品类开始筛选，<br>也可以直接查询售后政策和订单。</p>
+              <div class="suggestions">
+                <button type="button" data-prompt="把我的预算设为1500元，帮我找手机。"><span>按预算挑选</span><small>找一款 1500 元以内的手机</small><span class="arrow" aria-hidden="true">↗</span></button>
+                <button type="button" data-prompt="搜索3000元以内的手机，再对比搜索到的两款商品。"><span>比较两款商品</span><small>看看价格、库存有哪些不同</small><span class="arrow" aria-hidden="true">↗</span></button>
+                <button type="button" data-prompt="手机激活后，还支持无理由退货吗？"><span>先问清政策</span><small>激活后还能无理由退货吗？</small><span class="arrow" aria-hidden="true">↗</span></button>
+                <button type="button" data-prompt="请查看我的订单。"><span>处理订单售后</span><small>查看订单，申请模拟退款</small><span class="arrow" aria-hidden="true">↗</span></button>
+              </div>
+            </section>
+          </div>
+          <div id="pending" class="pending-refund" hidden aria-label="待确认退款">
+            <div><strong>请确认这笔模拟退款</strong><p id="pending-description"></p><small>确认前会再次核验订单与退货资格。</small></div>
+            <div class="confirmation-actions"><button id="cancel-refund" type="button" class="secondary">取消申请</button><button id="confirm-refund" type="button" class="primary">确认申请</button></div>
+          </div>
+          <div class="compose-area">
+            <p id="working" class="working" role="status" hidden>正在查询，请稍候…</p>
+            <form id="composer" class="composer"><label class="sr-only" for="message">你的问题</label><textarea id="message" rows="2" maxlength="4000" placeholder="例如：预算 1500 元，想买一款手机…" disabled></textarea><button type="submit" id="send" class="send" aria-label="发送问题" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg></button></form>
+            <div class="compose-caption"><span>Enter 发送，Shift + Enter 换行</span><span>以查询结果和政策资料为准</span></div>
+          </div>
+        </section>
+        <aside class="trace-panel" aria-label="执行记录">
+          <details id="trace-disclosure" open><summary><span>执行记录</span><span id="trace-count" class="count">0</span></summary><p class="trace-description">查看本次查询做了什么，以及结果来自哪里。</p><div id="trace-content" class="trace-content"><div class="trace-empty"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 11h20v28H14zM19 19h10M19 25h10M19 31h6M20 11V7h8v4"/></svg><strong>等待第一次提问</strong><p>工具调用、政策引用和耗时<br>会在这里留下记录。</p></div></div></details>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
