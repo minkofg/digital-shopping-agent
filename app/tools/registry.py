@@ -56,6 +56,8 @@ def validate_action(name, arguments):
             valid = isinstance(value, str) and bool(value.strip())
         elif spec["type"] == "integer":
             valid = type(value) is int and value >= spec["minimum"]
+            if not valid:
+                raise ValueError(f"参数{key}请输入合法的正整数预算")
         else:
             valid = (isinstance(value, list) and
                      spec.get("minItems", 0) <= len(value) <= spec.get("maxItems", 100) and

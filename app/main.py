@@ -48,10 +48,10 @@ def _ensure_chat_model(session: AgentSession, runtime: Runtime):
 
 
 def _run_chat_turn(session: AgentSession, runtime: Runtime, message: str, on_event=None) -> dict:
-    with session.lock:
+    with session.lock, session.transaction():
         _ensure_chat_model(session, runtime)
         started = perf_counter()
-        result = session.agent.chat(message, on_event=on_event)
+        result = session.agent.chat(message, on_event=on_event, raise_model_errors=True)
         event = {
             "id": uuid4().hex,
             "type": "chat",
@@ -60,7 +60,10 @@ def _run_chat_turn(session: AgentSession, runtime: Runtime, message: str, on_eve
             "duration_ms": round((perf_counter() - started) * 1000, 3),
         }
         session.history.append(deepcopy(event))
-        runtime.save_session(session)
+        try:
+            runtime.save_session(session)
+        except sqlite3.Error as error:
+            raise HTTPException(503, "暂时无法保存对话，会话未更新，请稍后重试。") from error
         return event
 
 
@@ -122,7 +125,10 @@ def create_app(runtime=None, *, offline_demo=False, live_demo=False):
 
     @app.post("/api/chat")
     def chat(body: ChatInput, session: SessionDependency):
-        return _run_chat_turn(session, runtime, body.message)
+        try:
+            return _run_chat_turn(session, runtime, body.message)
+        except ModelError as error:
+            raise HTTPException(503, str(error)) from error
 
     @app.post("/api/chat/stream")
     def chat_stream(body: ChatInput, session: SessionDependency):
@@ -139,7 +145,8 @@ def create_app(runtime=None, *, offline_demo=False, live_demo=False):
                 final_event = _run_chat_turn(session, runtime, body.message, on_event=emit)
                 events.put(("done", final_event))
             except Exception as error:
-                events.put(("error", {"reply": f"处理请求失败：{error}"}))
+                detail = error.detail if isinstance(error, HTTPException) else str(error)
+                events.put(("error", {"reply": f"处理请求失败：{detail}"}))
             finally:
                 events.put(sentinel)
 
@@ -161,11 +168,14 @@ def create_app(runtime=None, *, offline_demo=False, live_demo=False):
 
     @app.post("/api/session/reset")
     def reset(session: SessionDependency):
-        with session.lock:
+        with session.lock, session.transaction():
             session.agent.reset()
             session.history.clear()
-            runtime.save_session(session)
-            return {"kind": "reset", "reply": "已重置会话，保留用户偏好。"}
+            try:
+                runtime.save_session(session)
+            except sqlite3.Error as error:
+                raise HTTPException(503, "暂时无法保存重置操作，会话未更新，请稍后重试。") from error
+            return {"kind": "reset", "reply": "已重置对话与任务状态，恢复用户初始默认偏好。"}
 
     def refund_action(body, session, *, confirm):
         try:

@@ -18,6 +18,10 @@ from app.core.state import (
 )
 
 
+class RefundConflict(RuntimeError):
+    """订单已不处于可退款旧状态，本次事务未提交。"""
+
+
 def _utc_now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -187,11 +191,12 @@ class SQLiteStore:
                     """
                     UPDATE orders SET data_json = ?, updated_at = ?
                     WHERE id = ? AND user_id = ?
+                        AND json_extract(data_json, '$.status') = 'delivered'
                     """,
                     (json.dumps(order, ensure_ascii=False), now, order["id"], user_id),
                 )
                 if written.rowcount != 1:
-                    raise sqlite3.IntegrityError("订单不存在，未保存会话")
+                    raise RefundConflict("订单状态已变化，未重复受理退款")
             self._conn.execute(
                 """
                 INSERT OR REPLACE INTO sessions

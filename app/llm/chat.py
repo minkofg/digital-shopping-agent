@@ -37,13 +37,23 @@ class ChatModel:
         try:
             with urlopen(request, timeout=self.timeout) as response:
                 body = json.load(response)
-            message = body["choices"][0]["message"]
+            if not isinstance(body, dict) or not isinstance(body.get("choices"), list):
+                raise ValueError("响应必须包含 choices 列表")
+            choice = body["choices"][0]
+            if not isinstance(choice, dict) or not isinstance(choice.get("message"), dict):
+                raise ValueError("choice 与 message 必须是对象")
+            message = choice["message"]
             if message.get("role") != "assistant":
                 raise ValueError("响应角色错误")
-            calls = message.get("tool_calls") or []
+            if message.get("content") is not None and not isinstance(message["content"], str):
+                raise ValueError("响应内容必须是文本或 null")
+            calls = message.get("tool_calls")
+            calls = [] if calls is None else calls
             if not isinstance(calls, list) or len(calls) > 8:
                 raise ValueError("工具调用列表有误")
             for call in calls:
+                if not isinstance(call, dict) or not isinstance(call.get("function"), dict):
+                    raise ValueError("工具调用必须是对象")
                 if not all(isinstance(value, str) and value for value in (
                     call["id"], call["function"]["name"], call["function"]["arguments"]
                 )):

@@ -18,13 +18,16 @@ def normalize_vectors(vectors, expected_count):
     for vector in vectors:
         if not isinstance(vector, list) or not vector:
             raise EmbeddingError("嵌入向量为空或格式错误")
-        if not all(type(value) in (int, float) and isfinite(value) for value in vector):
-            raise EmbeddingError("嵌入向量包含无效数值")
+        try:
+            if not all(type(value) in (int, float) and isfinite(value) for value in vector):
+                raise EmbeddingError("嵌入向量包含无效数值")
+            norm = sqrt(sum(value * value for value in vector))
+        except OverflowError as error:
+            raise EmbeddingError("嵌入向量数值过大") from error
         if dimension is None:
             dimension = len(vector)
         if len(vector) != dimension:
             raise EmbeddingError("嵌入向量维度不一致")
-        norm = sqrt(sum(value * value for value in vector))
         if not isfinite(norm) or norm == 0:
             raise EmbeddingError("嵌入向量长度无效")
         normalized.append([value / norm for value in vector])

@@ -123,7 +123,7 @@ class ShoppingAgent:
                               {"role": "assistant", "content": result["reply"]}])
         return result
 
-    def chat(self, text, *, max_rounds=4, on_event=None):
+    def chat(self, text, *, max_rounds=4, on_event=None, raise_model_errors=False):
         if not isinstance(text, str) or not text.strip():
             raise ValueError("问题不能为空")
         emit = on_event or (lambda event_type, **payload: None)
@@ -135,6 +135,8 @@ class ShoppingAgent:
             try:
                 message = self.model.complete(deepcopy(self.messages), tool_schemas())
             except ModelError as error:
+                if raise_model_errors:
+                    raise
                 notice = str(error)
                 break
             calls = message.get("tool_calls") or []

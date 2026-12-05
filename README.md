@@ -60,7 +60,7 @@ python -m venv .venv
 | `POST /api/chat` | 多轮对话（`{"message":"找1500元以内的手机"}`） |
 | `POST /api/refunds/confirm` | 独立确认待处理退款申请 |
 | `POST /api/refunds/cancel` | 取消指定待确认退款申请 |
-| `POST /api/session/reset` | 重置对话与任务状态，保留用户偏好 |
+| `POST /api/session/reset` | 重置对话与任务状态，清除会话临时预算，恢复用户初始默认偏好 |
 
 除 `/api/demo-users`、`/api/sessions` 和 `/health` 外，其余接口均需携带 `Authorization: Bearer <session_token>`。会话令牌与用户身份强绑定，模型或对话内容不可越权切换用户。
 

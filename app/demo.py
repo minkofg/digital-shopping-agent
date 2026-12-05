@@ -1,6 +1,7 @@
 """隔离的演示运行时：固定模拟日期并使用独立的内存订单数据。"""
 
 from datetime import date
+from decimal import Decimal
 import json
 import re
 
@@ -27,6 +28,29 @@ def answer(content):
 
 
 class ScriptedDemoModel:
+    def __init__(self):
+        self.products = load_products()
+
+    def _product_ids(self, text):
+        compact = re.sub(r"\s+", "", text).casefold()
+        matches = [(match.start(), match.group().upper())
+                   for match in re.finditer(r"p\d{2}(?!\d)", compact)]
+        aliases = {}
+        for product in self.products:
+            words = product["name"].split()
+            for length in range(2, len(words) + 1):
+                alias = "".join(words[:length]).casefold()
+                aliases.setdefault(alias, set()).add(product["id"])
+        for alias, ids in aliases.items():
+            if len(ids) == 1 and alias in compact:
+                matches.append((compact.index(alias), next(iter(ids))))
+        # 单词商品名（如 WH-1000XM5）也支持完整匹配。
+        for product in self.products:
+            name = re.sub(r"\s+", "", product["name"]).casefold()
+            if name in compact:
+                matches.append((compact.index(name), product["id"]))
+        return list(dict.fromkeys(product_id for _, product_id in sorted(matches)))
+
     def complete(self, messages, tools):
         text = next(item["content"] for item in reversed(messages) if item["role"] == "user")
         last = messages[-1]
@@ -37,7 +61,7 @@ class ScriptedDemoModel:
                 if len(ids) == 2:
                     return call("compare", {"product_ids": ids})
             return answer("已完成演示查询。")
-        ids = list(dict.fromkeys(re.findall(r"P\d{2}(?!\d)", text.upper())))
+        ids = self._product_ids(text)
         if "退款" in text:
             order = re.search(r"O\d{2}(?!\d)", text.upper())
             if order and "申请" in text:
@@ -65,10 +89,18 @@ class ScriptedDemoModel:
         categories = {"手机": "phone", "笔记本": "laptop", "平板": "tablet", "耳机": "headphones"}
         category = next((value for name, value in categories.items() if name in text), None)
         if category and any(word in text for word in ("推荐", "挑", "选", "找", "搜索")):
-            amount = re.search(r"(\d+)\s*元", text)
+            amount = re.search(r"([+-]?\d[\d,]*(?:\.\d+)?)\s*(万?)元", text)
             args = {"category": category}
-            if amount and int(amount.group(1)) > 0:
-                args["budget" if "预算" in text else "requested_limit"] = int(amount.group(1))
+            if amount:
+                raw, unit = amount.groups()
+                valid = re.fullmatch(r"\+?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?", raw)
+                value = Decimal(raw.replace(",", "")) * (10000 if unit else 1)
+                if valid and value > 0 and value == value.to_integral_value() and (unit or "." not in raw):
+                    value = int(value)
+                else:
+                    # 保留非法原始输入，让统一参数校验明确拒绝，不能回退到画像预算。
+                    value = amount.group()
+                args["budget" if "预算" in text else "requested_limit"] = value
             return call("recommend", args)
         return answer("离线演示只支持预设场景。可试「找1500元以内的手机」、"
                       "「手机激活后还能无理由退货吗？」或「查看我的订单」。")

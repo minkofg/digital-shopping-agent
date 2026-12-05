@@ -1,6 +1,7 @@
 """BM25和余弦向量召回，使用RRF融合名次而非直接相加分数。"""
 
 from copy import deepcopy
+from math import isfinite
 
 from app.llm.embeddings import EmbeddingError, normalize_vectors
 from app.retrieval.bm25 import BM25Retriever, tokenize
@@ -8,6 +9,13 @@ from app.retrieval.bm25 import BM25Retriever, tokenize
 
 class HybridRetriever:
     def __init__(self, documents, embedder, *, rrf_k=60):
+        if type(rrf_k) not in (int, float) or rrf_k <= 0:
+            raise ValueError("rrf_k 必须是有限正数")
+        try:
+            if not isfinite(rrf_k):
+                raise ValueError("rrf_k 必须是有限正数")
+        except OverflowError as error:
+            raise ValueError("rrf_k 过大") from error
         self.documents = deepcopy(documents)
         if len({doc["id"] for doc in documents}) != len(documents):
             raise ValueError("资料编号不能重复")

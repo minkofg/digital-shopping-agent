@@ -4,6 +4,7 @@ import json
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
+from math import isfinite
 
 from app.tools.policies import load_policies
 
@@ -46,6 +47,13 @@ def check_refund_eligibility(orders, user_id, order_id, *, today=None):
     result = {"eligible": False, "policy_id": REFUND_POLICY["id"]}
     if order is None:
         return {**result, "code": "order_not_found", "reply": "未找到你的这笔订单。"}
+    amount = order.get("amount")
+    try:
+        valid_amount = type(amount) in (int, float) and amount > 0 and isfinite(amount)
+    except OverflowError:
+        valid_amount = False
+    if not valid_amount:
+        return {**result, "code": "invalid_amount", "reply": "订单金额有误，暂时无法申请退款。"}
     if order["status"] != "delivered":
         return {**result, "code": "status_not_eligible", "reply": "当前订单状态不支持此退货申请。"}
     try:

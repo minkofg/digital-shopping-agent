@@ -1,6 +1,7 @@
 """运行数据与持久化会话管理，使用模拟用户进行本地演示。"""
 
 from copy import deepcopy
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from secrets import token_urlsafe
 from threading import Lock, RLock
@@ -10,7 +11,7 @@ from app.llm.chat import ChatModel
 from app.llm.embeddings import OllamaEmbeddings
 from app.retrieval.documents import build_knowledge_documents
 from app.retrieval.hybrid import HybridRetriever
-from app.storage import SQLiteStore
+from app.storage import RefundConflict, SQLiteStore
 from app.tools.business import get_detail, load_products
 from app.tools.inventory import InventoryService
 from app.tools.orders import get_user, load_orders, load_users
@@ -22,6 +23,18 @@ class AgentSession:
     token: str = ""
     history: list = field(default_factory=list)
     lock: Lock = field(default_factory=Lock)
+
+    @contextmanager
+    def transaction(self):
+        """调用方持有会话锁；持久化或处理失败时恢复完整对话状态。"""
+        state, messages, history = deepcopy((self.agent.state, self.agent.messages, self.history))
+        try:
+            yield
+        except Exception:
+            self.agent.state = state
+            self.agent.messages = messages
+            self.history = history
+            raise
 
 
 class Runtime:
@@ -115,7 +128,20 @@ class Runtime:
                     "type": "confirm_refund" if confirm else "cancel_refund",
                     **deepcopy(result),
                 })
-                self.save_session(session, order=order if result["kind"] == "accepted" else None)
+                try:
+                    self.save_session(session, order=order if result["kind"] == "accepted" else None)
+                except RefundConflict:
+                    # 另一个 Runtime 已更新订单；丢弃本次受理并按数据库状态重新核验。
+                    current = next(item for item in self.store.list_orders() if item["id"] == order["id"])
+                    order.clear()
+                    order.update(current)
+                    order_before = deepcopy(current)
+                    agent.state.pending_refund = pending
+                    del agent.messages[message_count:]
+                    del session.history[history_count:]
+                    result = agent.confirm(confirmation_id)
+                    session.history.append({"id": event_id, "type": "confirm_refund", **deepcopy(result)})
+                    self.save_session(session)
                 return result
             except Exception:
                 agent.state.pending_refund = pending
